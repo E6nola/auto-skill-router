@@ -1,10 +1,9 @@
-# Auto-Skill Router
+﻿# Auto-Skill Router
 
 A lightweight, **zero-dependency** system that makes AI coding agents invoke the right `SKILL.md` automatically **without you having to tag it**.
 
 Works on **Windows, macOS, and Linux** with any AI agent that supports instructions + skill folders (Claude Code, Codex, OpenCode, Cursor, Windsurf, Cline, Kiro, GitHub Copilot, Gemini CLI, Antigravity).
 
-![Auto-Skill Router Overview](assets/auto-skill-router-cover.png)
 
 ## Why Not Just Build a "Router Skill"?
 
@@ -16,7 +15,16 @@ Instead, reliable auto-triggering uses **two always-loaded layers** plus a tiny 
 2. **Trigger-Rich `SKILL.md` Descriptions** (`Use when ...` / natural user keywords) for the long tail of skills, matched natively by the host agent.
 3. **`skill_router.py`** (pure Python 3 stdlib) to audit weak descriptions, compile the compact table idempotently, and test prompt matches with zero LLM calls.
 
-![Architecture Flow](assets/architecture-flow.png)
+
+``mermaid
+flowchart LR
+    S["SKILL.md Folder<br/>(name + trigger-rich description)"] --> A["skill_router.py audit"]
+    A --> C["skill_router.py compile"]
+    C -->|"<= 1.2 KB idempotent block"| R["AGENTS.md / CLAUDE.md / .cursorrules"]
+    R --> AG["Any AI Coding Agent"]
+    S --> AG
+    AG -.->|"verify, 0 LLM tokens"| M["skill_router.py match"]
+``
 
 ## Option 1: Copy One Link to Your AI Agent
 
@@ -74,7 +82,6 @@ python3 -m unittest discover -s tests -v
 - `AGENT_INSTALL.md` — agent-readable setup protocol for adapting to any machine
 - `triggers.example.json` — sample priority config for high-stakes skills
 - `tests/test_skill_router.py` — automated unit tests
-- `assets/` — visual overview and architecture flow
 
 ## License
 
