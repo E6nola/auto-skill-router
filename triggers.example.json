@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "security-audit": {
+      "priority": true,
+      "when": "Before git push, making a repo public, or sharing screenshots",
+      "keywords": ["push", "publish", "public repo", "secret", "pii", "screenshot"]
+    },
+    "humanize-prose": {
+      "priority": true,
+      "when": "Drafting, rewriting, or de-slopping public prose or posts",
+      "keywords": ["rewrite", "humanize", "de-slop", "natural tone", "blog post"]
+    },
+    "ui-design": {
+      "priority": true,
+      "when": "Designing or polishing web/mobile UIs, dashboards, or landing pages",
+      "keywords": ["ui", "ux", "landing page", "dashboard", "design system"]
+    },
+    "tdd-workflow": {
+      "priority": true,
+      "when": "Implementing new features or bug fixes in tested codebases",
+      "keywords": ["tdd", "failing test", "unit test", "refactor"]
+    },
+    "pdf-tools": {
+      "priority": false,
+      "when": "Creating, extracting, merging, or OCR-ing PDF files",
+      "keywords": ["pdf", "ocr", "merge pdf", "extract table"]
+    }
+  }
+}
