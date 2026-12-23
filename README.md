@@ -42,6 +42,9 @@ git clone https://github.com/E6nola/auto-skill-router.git
 cd auto-skill-router
 
 # 1. Audit your existing skills for missing or weak trigger phrases
+
+![auto-skill-router preview](assets/preview.png)
+
 python3 skill_router.py audit --skills ~/.claude/skills
 
 # 2. Preview a token-budgeted trigger block (default cap: 1800 bytes)
