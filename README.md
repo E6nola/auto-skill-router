@@ -4,7 +4,6 @@ A lightweight, **zero-dependency** system that makes AI coding agents invoke the
 
 Works on **Windows, macOS, and Linux** with any AI agent that supports instructions + skill folders (Claude Code, Codex, OpenCode, Cursor, Windsurf, Cline, Kiro, GitHub Copilot, Gemini CLI, Antigravity).
 
-
 ## Why Not Just Build a "Router Skill"?
 
 Because of the **chicken-and-egg problem**: if your router is itself a skill, the agent still has to remember to load the router skill before it can route you to anything else.
@@ -15,8 +14,7 @@ Instead, reliable auto-triggering uses **two always-loaded layers** plus a tiny 
 2. **Trigger-Rich `SKILL.md` Descriptions** (`Use when ...` / natural user keywords) for the long tail of skills, matched natively by the host agent.
 3. **`skill_router.py`** (pure Python 3 stdlib) to audit weak descriptions, compile the compact table idempotently, and test prompt matches with zero LLM calls.
 
-
-``mermaid
+```mermaid
 flowchart LR
     S["SKILL.md Folder<br/>(name + trigger-rich description)"] --> A["skill_router.py audit"]
     A --> C["skill_router.py compile"]
@@ -24,8 +22,7 @@ flowchart LR
     R --> AG["Any AI Coding Agent"]
     S --> AG
     AG -.->|"verify, 0 LLM tokens"| M["skill_router.py match"]
-``
-
+```
 ## Option 1: Copy One Link to Your AI Agent
 
 Paste this into any coding agent and let it adapt everything to your own folders:
